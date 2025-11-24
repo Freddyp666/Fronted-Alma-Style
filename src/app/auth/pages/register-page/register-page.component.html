@@ -1,0 +1,89 @@
+<form class="flex flex-col gap-4" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <!-- First Name -->
+    <label class="input input-bordered flex items-center gap-2 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280"
+            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user">
+            <circle cx="12" cy="7" r="4" />
+            <path d="M5.5 21a8.38 8.38 0 0 1 13 0" />
+        </svg>
+        <input type="text" placeholder="First name" class="grow" required formControlName="fname"
+            [class.input-error]="registerForm.get('fname')?.errors" />
+        <form-error-label [control]="registerForm.get('fname')!"></form-error-label>
+    </label>
+
+
+    <!-- Last Name -->
+    <label class="input input-bordered flex items-center gap-2 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280"
+            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user">
+            <circle cx="12" cy="7" r="4" />
+            <path d="M5.5 21a8.38 8.38 0 0 1 13 0" />
+        </svg>
+
+        <input type="text" placeholder="Last name" class="grow" required formControlName="lname"
+            [class.input-error]="registerForm.get('lname')?.errors" />
+        <form-error-label [control]="registerForm.get('lname')!"></form-error-label>
+    </label>
+
+
+    <!-- Email -->
+    <label class="input input-bordered flex items-center gap-2 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280"
+            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+            className="lucide lucide-mail-icon lucide-mail">
+            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+        </svg>
+        <input type="email" placeholder="Email address" class="grow" required formControlName="email"
+            [class.input-error]="registerForm.get('email')?.errors" />
+    </label>
+    <form-error-label [control]="registerForm.get('email')!" />
+
+
+    <!-- Password -->
+    <label class="input input-bordered flex items-center gap-2 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 opacity-70" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 11c0-1.104-.896-2-2-2H9V7a3 3 0 016 0v2h-1c-1.104 0-2 .896-2 2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11h14v10H5z" />
+        </svg>
+        <input type="password" placeholder="Password" class="grow" required formControlName="password"
+            [class.input-error]="registerForm.get('password')?.errors" />
+
+    </label>
+    <form-error-label [control]="registerForm.get('password')!" />
+
+
+    <!-- Register Button -->
+    <div class="form-control">
+        <button type="submit" class="btn btn-primary text-base font-bold w-full">
+            Register Now
+        </button>
+    </div>
+</form>
+
+<!-- Footer Links -->
+<div class="text-center mt-4 text-sm">
+    <p class="text-gray-400">
+        Already have an account?
+        <a routerLink="/auth/login" class="link link-primary font-semibold">Log in</a>
+    </p>
+</div>
+
+@if(hasError()){
+<div role="alert" class="alert alert-error shadow-lg animate-pulsing fixed bottom-5 right-5 w-80">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current text-error" fill="none"
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+
+    <!-- Mensaje de error -->
+    <span>{{ errorMessage() }}</span>
+</div>
+}@else if(wasRegistered()){
+<div class="alert alert-success fixed bottom-4 right-4 w-80 animate-pulse">
+    <span>Registered user</span>
+</div>
+}

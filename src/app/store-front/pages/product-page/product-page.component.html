@@ -1,0 +1,23 @@
+@if(productResource.isLoading()){
+<div class="flex justify-center items-center h-screen">
+    <span class="loading loading-spinner loading-lg text-primary"></span>
+</div>
+}
+
+@if(productResource.hasValue()){
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 mx-auto">
+
+    <!-- Imagenes -->
+    <product-carousel [images]="productResource.value().images"
+        class="rounded-lg shadow-xl" />
+
+    <div class="space-y-4">
+        <h2 class="text-4xl font-extrabold text-gradient">
+            {{productResource.value().title}}
+        </h2>
+        <p class="text-lg text-neutral-300">
+            {{productResource.value().description}}
+        </p>
+    </div>
+</div>
+}

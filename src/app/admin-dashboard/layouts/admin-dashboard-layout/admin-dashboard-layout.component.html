@@ -1,0 +1,88 @@
+<!-- Botón móvil -->
+<button title="j"
+    class="p-2 border-2 bg-base-300 rounded-md border-primary/30 shadow-lg text-primary focus:bg-primary focus:text-base-100 top-3 left-3 sm:hidden">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M3 5h14M3 10h14M3 15h14" clip-rule="evenodd"></path>
+    </svg>
+</button>
+
+<div class="flex">
+    <!-- SIDEBAR -->
+    <div
+        class="bg-base-300/70 backdrop-blur-md  text-base-content h-screen   px-4 w-30 md:w-60 lg:w-64 overflow-x-hidden transition-all duration-300">
+        <div class="space-y-6 md:space-y-10 mt-10">
+            <!-- Logo -->
+            <h1 class="font-extrabold text-center text-2xl tracking-widest text-primary drop-shadow-[0_0_8px_var(--p)]">
+                Welcome<span class="text-secondary">.</span>
+                <a routerLink="/"
+                    class="btn btn-ghost text-xl text-pink-400 hover:text-purple-400 transition-colors duration-300 cursor-pointer"
+                    style="font-family: 'Dancing Script', cursive">
+                    Alma <span class="text-secondary">&</span> Style
+                </a>
+            </h1>
+
+            <!-- Perfil -->
+            <div id="profile" class="space-y-3">
+                <div class="avatar flex justify-center">
+                    <div class="w-16 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+                        <img src="https://images.unsplash.com/photo-1628157588553-5eeea00af15c?auto=format&fit=crop&w=880&q=80"
+                            alt="Avatar user" />
+                    </div>
+                </div>
+                <div>
+                    <h2 class="font-semibold text-sm text-center text-primary">{{user()?.fullName}}</h2>
+                    <p class="text-xs text-center opacity-70">Admin</p>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="flex border border-primary/30 rounded-md overflow-hidden">
+                <input type="text"
+                    class="w-full bg-transparent px-3 py-2 text-sm text-base-content placeholder:text-base-content/60 focus:outline-none"
+                    placeholder="Search" />
+                <button title="h"
+                    class="bg-primary/20 px-3 text-primary hover:bg-primary hover:text-base-100 transition-all">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Menú -->
+            <div id="menu" class="flex flex-col space-y-2">
+                <a href="#"
+                    class="flex items-center gap-3 text-sm font-medium py-2 px-3 rounded-md hover:bg-primary/30 hover:text-primary-content transition-all duration-200">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20">
+                        <path
+                            d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                        </path>
+                    </svg>
+                    Dashboard
+                </a>
+
+                <a routerLink="/admin/products" routerLinkActive="bg-blue-900"
+                    class="flex items-center gap-3 text-sm font-medium py-2 px-3 rounded-md hover:bg-primary/30 hover:text-primary-content transition-all duration-200">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20">
+                        <path
+                            d="M11 17a1 1 0 001.447.894l4-2A1 1 0 0017 15V9.236a1 1 0 00-1.447-.894l-4 2a1 1 0 00-.553.894V17zM15.211 6.276a1 1 0 000-1.788l-4.764-2.382a1 1 0 00-.894 0L4.789 4.488a1 1 0 000 1.788l4.764 2.382a1 1 0 00.894 0l4.764-2.382z">
+                        </path>
+                    </svg>
+                    Products
+                </a>
+                <!--End menu items-->
+                <!-- Repite tus otros ítems igual -->
+                <!-- ... -->
+            </div>
+
+            <div class="my-2 gap-3 text-sm px-10 rounded-md">
+                <button routerLink="/" (click)="authService.logout()" class="btn btn-ghost text-accent w-full">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex-1 p-6 overflow-auto">
+        <router-outlet></router-outlet>
+    </div>
+</div>

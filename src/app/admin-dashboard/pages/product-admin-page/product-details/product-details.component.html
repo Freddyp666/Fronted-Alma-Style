@@ -1,0 +1,132 @@
+<h1 class="text-2xl font-bold">{{ product().title }}</h1>
+<div class="divider"></div>
+<button title="Go Back" class="btn btn-outline btn-primary text-white hover:bg-primary/80 flex items-center gap-2" routerLink="/admin/products">
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5" />
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5l-7 7 7 7" />
+  </svg>
+  Back
+</button>
+
+
+
+
+<form [formGroup]="productForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4" (ngSubmit)="onSubmit()">
+    <!-- Datos generales -->
+    <div class="flex flex-col gap-2">
+        <h2 class="text-2xl font-bold h-12">General information</h2>
+
+        <!-- Title -->
+        <input type="text" placeholder="Title" class="input input-bordered w-full placeholder-gray-500"
+            formControlName="title" [class.input-error]="productForm.get('title')?.errors" />
+        <form-error-label [control]="productForm.get('title')!" />
+
+        <!-- Slug -->
+        <input type="text" placeholder="Slug" class="input input-bordered w-full placeholder-gray-500"
+            formControlName="slug" [class.input-error]="productForm.get('slug')?.errors" />
+        <form-error-label [control]="productForm.get('slug')!" />
+
+        <!-- Description -->
+        <textarea class="textarea textarea-bordered w-full h-50 placeholder-gray-500" placeholder="Descriptions"
+            formControlName="description" [class.input-error]="productForm.get('description')?.errors">
+    </textarea>
+        <form-error-label [control]="productForm.get('description')!" />
+
+        <h2 class="text-lg font-bold">Sales data</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <!-- Price -->
+            <input type="number" placeholder="Price" class="input input-bordered w-full" formControlName="price"
+                [class.input-error]="productForm.get('price')?.errors" />
+            <form-error-label [control]="productForm.get('price')!" />
+
+            <!-- Stock -->
+            <input type="number" placeholder="Stock" class="input input-bordered w-full" formControlName="stock"
+                [class.input-error]="productForm.get('stock')?.errors" />
+            <form-error-label [control]="productForm.get('stock')!" />
+        </div>
+
+        <!-- Tags -->
+        <input type="text" placeholder="Tags" class="input input-bordered w-full placeholder-gray-500"
+            formControlName="tags" [class.input-error]="productForm.get('tags')?.errors" />
+        <form-error-label [control]="productForm.get('tags')!" />
+
+        <!-- Género -->
+        <div class="grid grid-cols-4 gap-2">
+            <button type="button" class="btn btn-sm" [class.btn-primary]="productForm.value.gender == 'men'"
+                (click)="productForm.patchValue({ gender: 'men' })">
+                Men
+            </button>
+
+            <button type="button" class="btn btn-sm" [class.btn-accent]="productForm.value.gender == 'women'"
+                (click)="productForm.patchValue({ gender: 'women' })">
+                Women
+            </button>
+
+            <button type="button" class="btn btn-sm" [class.btn-warning]="productForm.value.gender == 'kid'"
+                (click)="productForm.patchValue({ gender: 'kid' })">
+                Kid
+            </button>
+
+            <button type="button" class="btn btn-sm" [class.btn-secondary]="productForm.value.gender == 'unisex'"
+                (click)="productForm.patchValue({ gender: 'unisex' })">
+                Unisex
+            </button>
+        </div>
+
+        <!-- Sizes -->
+        <div class="grid grid-cols-6 gap-2">
+            @for (size of sizes; track size) {
+            <button type="button" class="btn btn-sm" (click)="onSizeClick(size)"
+                [class.btn-secondary]="productForm.value.sizes?.includes(size)">
+                {{ size }}
+            </button>
+            }
+        </div>
+    </div>
+
+    <!-- Imágenes -->
+    <div class="flex flex-col gap-2">
+        <div class="flex justify-end h-12">
+            <button class="btn btn-secondary" type="submit">Guardar</button>
+        </div>
+
+        <product-carousel [images]="product().images" />
+
+        <!-- <input type="file" multiple class="file-input file-input-bordered w-full mt-4" />-->
+        <div class="form-control w-full mt-4">
+            <label class="label">
+                <span class="label-text text-secondary">Upload Files</span>
+            </label>
+
+            <!-- Botón bonito synthwave -->
+            <label
+                class="input input-bordered input-primary w-full py-5 flex items-center justify-center cursor-pointer hover:border-secondary transition-all shadow-md shadow-primary/30 hover:shadow-secondary/40">
+                <input type="file" multiple class="hidden" accept="image/*" (change)="onFilesChanged($event)" />
+                <span class="text-primary tracking-wide">Click to upload files</span>
+            </label>
+
+            <!-- PREVIEW CON DIMENSIONES FIJAS -->
+            <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                @for (image of tempImages(); track image) {
+                <div
+                    class="relative w-full aspect-square overflow-hidden rounded-xl shadow-lg shadow-primary/30 bg-base-200">
+                    <img [src]="image" alt="Temporal image" class="w-full h-full object-cover" />
+
+                    <!-- BOTÓN ELIMINAR SON ESTILO SYNTHWAVE -->
+                    <button type="button" (click)="removeTempImage(image)"
+                        class="btn btn-xs btn-error absolute top-1 right-1 rounded-full shadow-md shadow-error/30">
+                        ✕
+                    </button>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (wasSaved()) {
+<div class="alert alert-success fixed bottom-4 right-4 w-80 animate-pulse">
+    <span>Data updated successfully</span>
+</div>
+}

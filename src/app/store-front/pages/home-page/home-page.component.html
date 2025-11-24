@@ -1,0 +1,16 @@
+<section>
+    <h2 class="text-3xl font-bold">All Products</h2>
+    <h4 class="text-2xl">for all tastes</h4>
+</section>
+
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8">
+    @for (product of productsResource.value()?.products; track $index) {
+    <product-card [product]="product" />
+    }@empty {
+   <span class="loading loading-spinner loading-lg"></span>
+    }
+</div>
+
+<!--Pagination-->
+<app-pagination [pages]="productsResource.value()?.pages ?? 0" [currentPage]="paginationService.currentPage()" />

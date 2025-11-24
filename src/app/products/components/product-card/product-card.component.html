@@ -1,0 +1,16 @@
+<div class="card card-compact bg-base-100 shadow-xl opacity-0 animate-fadeIn" [style.animation-delay.ms]=" 100">
+  <figure class="px-5 pt-5">
+    <div class="w-full h-70 overflow-hidden rounded-xl">
+      <img [src]="product().images| productImage" [alt]="product().title" class="rounded-xl w-full object-cover" />
+    </div>
+
+  </figure>
+  <div class="card-body items-center text-center text-blue-300">
+    <h2 class="card-title text-accent text-lg hover:underline cursor-pointer"
+      [routerLink]="['/product', product().slug]">{{product().title}}</h2>
+    <p class="text-cyan-500 ">{{product().description | slice: 0: 70}}...</p>
+    <div class="card-actions">
+      <a class="link link-accent" [routerLink]="['/product', product().slug] ">View Product</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<header class="flex justify-center py-6 bg-base-100 shadow-sm">
+  <a routerLink="/" 
+     class="text-3xl font-bold text-pink-400 hover:text-purple-400 transition-colors duration-300"
+     style="font-family: 'Dancing Script', cursive">
+    Alma <span class="text-secondary">&</span> Style
+  </a>
+</header>
+
+<!-- Contenedor central -->
+<div class="flex items-center justify-center min-h-screen  px-4">
+  <div class="w-full max-w-md p-8 shadow-2xl card bg-base-100 rounded-2xl border border-gray-200">
+    
+    <!-- Título dinámico -->
+    <h1 class="text-3xl font-extrabold text-center text-primary mb-6">
+      @if(currentUrl()){
+        Authentication
+      }@else{
+        Register
+      }
+    </h1>
+
+    <!-- Formulario Angular -->
+    <router-outlet></router-outlet>
+  </div>
+</div>

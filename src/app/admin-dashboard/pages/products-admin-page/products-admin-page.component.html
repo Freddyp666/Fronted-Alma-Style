@@ -1,0 +1,41 @@
+<div class="p-6">
+    <!-- Title -->
+    <h1 class="text-4xl font-extrabold text-primary mb-4">
+        List Products
+    </h1>
+
+    <!-- sun cont -->
+    <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xl font-semibold text-gray-700">
+            All Products
+            <span class="text-accent font-bold ml-1">
+                {{ productsResource.value()?.count }}
+            </span>
+        </h3>
+
+        <!-- select cont -->
+        <div class="flex items-center gap-2">
+            <label for="selectPerPage" class="text-sm text-gray-600 font-medium">
+                Items per page:
+            </label>
+            <select id="selectPerPage" class="select select-bordered select-primary w-32 font-medium"
+                (change)="productsPerPage.set(+selectPerPage.value)" #selectPerPage>
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+            <div class="flex flex-1"></div>
+            <button class="btn btn-primary" routerLink="/admin/products/new"> New Product</button>
+        </div>
+    </div>
+
+    <div class="divider my-4"></div>
+
+    <!-- table products -->
+    <product-table [products]="localProducts()" (productDeleted)="removeProduct($event)"></product-table>
+
+    <!-- Pagination -->
+    <app-pagination [pages]="productsResource.value()?.pages ?? 0"
+        [currentPage]="paginationService.currentPage()"></app-pagination>
+</div>

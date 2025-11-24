@@ -1,0 +1,15 @@
+<section>
+    <h2 class="text-3xl font-bold">Products for {{ gender() }}</h2>
+    <h4 class="text-2xl">Perfect style for you</h4>
+</section>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8">
+    @for (product of productsResource.value()?.products; track $index) {
+    <product-card [product]="product" />
+    } @empty {
+    <p>There are no products for {{ gender() }}.</p>
+    }
+</div>
+
+<!--Pagination-->
+<app-pagination [pages]="productsResource.value()?.pages ?? 0" [currentPage]="paginationService.currentPage()" />
