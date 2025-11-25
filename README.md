@@ -3,6 +3,7 @@
 Esta es una **aplicación web de tienda de ropa** desarrollada con **Angular ⚡** en el frontend y **Node.js 🟢** en el backend. La app permite visualizar productos de ropa con su imagen y descripción, y al hacer clic sobre un producto, se muestra información detallada del mismo.  
 
 El proyecto está diseñado como un ejemplo educativo basado en un curso de Angular, ideal para aprender la interacción entre frontend y backend en aplicaciones web.  
+Nota⚠️: Si usas la versión desplegada en Netlify 🌐, la página puede tardar hasta 30 segundos en cargar correctamente porque el backend en Render 🚀 Free tarda en activarse.
 
 ## Tecnologías utilizadas 🛠️
 
